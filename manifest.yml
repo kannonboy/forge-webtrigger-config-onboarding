@@ -1,0 +1,28 @@
+modules:
+  confluence:globalSettings:
+    - key: global-settings
+      resource: main
+      render: native
+      useAsGetStarted: true
+      resolver:
+        function: resolver
+      title: Webtrigger Config Onboarding
+  webtrigger:
+    - key: web-trigger
+      function: web-trigger-function
+      response:
+        type: dynamic
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: web-trigger-function
+      handler: index.webtrigger
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/321d72bf-6552-45e8-890b-75ec3a0bd976
